@@ -24,3 +24,10 @@
  #selectionPanel{border-bottom:0}
  main{padding-top:18px}
 }
+
+.extra-damage,.energy-output{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;margin:8px 0;flex-wrap:wrap}
+.extra-damage b,.energy-output b{color:var(--c);font-size:14px}
+#mapEnergy:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:12px 4%;color:var(--muted);font-size:13px}
+#mapEnergy p{flex:1 1 250px;margin:0}
+#mapEnergy input{width:108px;padding:8px;border:1px solid #354655;border-radius:6px;background:#101923;color:#fff}
+#mapEnergy label[hidden]{display:none}

@@ -40,8 +40,28 @@ for id,u in catalog.items():
   if 'w-condition-invisible' in n.a.get('class',''):continue
   names=n.find('us-stats-name');nums=n.find('us-stats-number')
   if names and nums:
-   key=names[0].text().lower().strip();v=number(nums[0].text())
+   key=names[0].text().lower().strip();raw_value=nums[0].text()
+   # BAR publishes direct DPS and conditional damage together, e.g. 129 + 85.
+   split=re.fullmatch(r'([\d,.]+)\s*\+\s*([\d,.]+)',raw_value) if key=='dps' else None
+   v=number(split[1] if split else raw_value)
+   if split and v is not None and number(split[2]) is not None:
+    u['extraDamage']=number(split[2])
    if v is not None:u['stats'][key]=v;keys[key]=keys.get(key,0)+1
+ # Economy uses the same layout as weapons, with a separate sign and value.
+ for eco in root.find('uw-eco-list'):
+  for row in eco.find('uw-weapon-stats'):
+   if 'w-condition-invisible' in row.a.get('class',''):continue
+   if any(t.text().lower()=='energy make' for t in row.find('us-tooltip-text')):
+    values=row.find('uw-stats-text')
+    output=number(values[-1].text()) if values else None
+    if output is not None:u['stats']['energy_output']=output
+ if id in ('armsolar','corsolar') and 'energy_output' not in u['stats']:
+  solar=re.search(r'Solar energy production is a constant\s*\+([\d.]+)',root.text())
+  if solar:u['stats']['energy_output']=number(solar[1].rstrip('.'))
+ if id=='armdf' and "doesn't produce any energy" in root.text():
+  u['stats'].setdefault('energy_output',0)
+ if u['name'] in ('Wind Turbine','Tidal Generator'):
+  u['mapEnergy']='wind' if u['name']=='Wind Turbine' else 'tidal'
  u['ranges']={}
  for w in root.find('uw-item'):
   names=w.find('uw-weaponname');weapon={'name':names[0].text() if names else ''}
