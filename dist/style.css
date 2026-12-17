@@ -31,3 +31,17 @@
 #mapEnergy p{flex:1 1 250px;margin:0}
 #mapEnergy input{width:108px;padding:8px;border:1px solid #354655;border-radius:6px;background:#101923;color:#fff}
 #mapEnergy label[hidden]{display:none}
+
+.headright>a.patchlink{display:inline-block;color:var(--accent);font-size:13px;font-weight:700}
+@media(max-width:760px){
+ header{gap:8px;padding:0 12px}
+ .headright{gap:8px}
+ .headright>a.patchlink{font-size:12px;text-align:center}
+ .headright button{padding:7px}
+ .brand{gap:8px;flex-shrink:0}
+ .brandmark{padding-right:10px}
+}
+@media(max-width:450px){
+ header .brand>span:nth-child(2){display:none}
+ .headright button{max-width:90px}
+}

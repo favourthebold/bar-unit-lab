@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>December balance patch · BAR Unit Lab</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+*{box-sizing:border-box}body{color-scheme:dark;--lime:#d8f281;--line:#293747;--soft:#a9bacb;margin:0;background:#0c1118;color:#edf2f7;font:15px/1.55 'DM Sans',sans-serif}
+header{border-bottom:1px solid var(--line)}nav,main{max-width:1160px;margin:auto;padding:0 24px}nav,.unit,.toolbar,.heading{display:flex;align-items:center;gap:12px}nav,.heading{justify-content:space-between}nav{height:76px;font-weight:bold}a,summary{color:var(--lime);text-decoration:none}a:hover,summary:hover{text-decoration:underline}
+.logo{color:white;letter-spacing:2px}.logo strong{font:700 26px 'Barlow Condensed',sans-serif;vertical-align:middle;margin-right:12px}.logo i,em{color:var(--lime);font-style:normal}
+.intro{padding:42px 0 26px}.kicker,small{font-size:12px;letter-spacing:1.3px;text-transform:uppercase;color:var(--soft)}.kicker{color:var(--lime);font-weight:bold}
+h1,h2,h3,p{margin:0}h1,h2{font:700 clamp(42px,6vw,72px)/1.08 'Barlow Condensed',sans-serif;letter-spacing:-.5px;margin:8px 0 15px}h2{font-size:34px}h3{line-height:1.2;font-size:20px}p{color:#c4cfdb}.intro>p{font-size:18px;max-width:780px}
+.leads,#list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.leads section{padding:18px 20px;background:linear-gradient(135deg,#1b2633,#101720);border-top:2px solid var(--lime)}.leads section:nth-child(2){border-color:#60bfff}.leads section:last-child{border-color:#ff706a}.leads p,article p{margin-top:10px}
+.guide,footer{font-size:14px;margin:22px 0 34px;color:var(--soft)}.guide strong{color:white}
+#list{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;margin-top:18px}article{background:#131b25;border:1px solid var(--line);border-radius:10px;padding:18px 20px;scroll-margin-top:20px}article:target,article:has(details[open]){border-color:#6890a3}
+img{width:60px;height:60px;object-fit:contain}b{margin-left:auto;padding:3px 9px;border-radius:5px;font-size:12px;background:#ffffff0a;color:#97caff}.Buff{color:var(--lime)}.Nerf{color:#ff938d}
+[data-side=Armada] .unit small{color:#63bdff}[data-side=Cortex] .unit small{color:#ff786f}[data-side=Legion] .unit small{color:#62e69d}
+details{border-top:1px solid var(--line);margin-top:16px;padding-top:13px;font-size:14px}summary{cursor:pointer;font-weight:bold}summary span{float:right;color:var(--soft)}
+table{font-size:14px;width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:10px 0 16px}td,th{padding:8px 0;text-align:right;border-bottom:1px solid var(--line)}th:first-child{text-align:left;width:46%;padding-right:4px}td:first-of-type,thead,output{color:var(--soft)}th small{display:block;font-size:11px;text-transform:none;letter-spacing:0;font-weight:400}
+button,input,select{appearance:auto;background:#17212c;border:1px solid #354459;color:white;font:inherit;padding:10px 12px;border-radius:6px;min-width:0}input{flex:1}button,select{cursor:pointer}button:hover{border-color:var(--lime)}footer{padding:20px 0;border-top:1px solid var(--line)}footer a{display:inline-block;margin-right:15px;margin-bottom:10px}
+@media(max-width:780px){.leads,#list{grid-template-columns:1fr}.toolbar{display:grid;grid-template-columns:1fr 1fr;gap:8px}.toolbar input,.toolbar button{grid-column:1/-1}nav,main{padding:0 15px}nav{font-size:13px;height:62px}.intro{padding:26px 0 20px}.intro>p{font-size:16px}article{padding:14px}img{width:45px;height:45px}.unit{gap:8px}h3{font-size:18px}table{font-size:13px}input,select{font-size:16px}h2{font-size:28px}.logo strong{margin-right:4px}output{font-size:13px}}
+</style></head><body>
+<header><nav><a class="logo" href="./"><strong>B<i>⧸</i>R</strong> UNIT LAB</a><a href="./">← Compare units</a></nav></header>
+<main>
+<div class="intro"><div class="kicker">Balance changes &nbsp; / &nbsp; 7 December 2026</div>
+<h1>December balance patch<em>.</em></h1>
+<p>Mobile artillery gets better at picking off turrets. Big mechs and battleships can open fire sooner, but many take longer to turn or retreat. Here's what that means for your next push.</p></div>
+<div class="leads">
+<section><h3>Siege from a safer spot</h3><p>Mauser and Quaker each lose 12 speed. Set up facing the defence before firing. Their cheaper, more accurate guns reward direct hits, while a near miss now does much less to a crowd.</p></section>
+<section><h3>Choose your front line</h3><p>Tzar gains 2,200 HP for another 350 metal. Razorback goes the other way, losing 2,300 HP and costing 800 less. A Tzar can soak more fire on the way in. A lone Razorback needs more support.</p></section>
+<section><h3>Watch the shoreline</h3><p>Dreadnought and Despot can bombard from 1,000 and 1,050 range respectively. Both are slower to escape. Faster cruisers have a better chance to close the gap if the battleships get caught alone.</p></section>
+</div>
+<p class="guide"><strong>Reading the numbers</strong> &nbsp; Edge effectiveness tells you how much damage remains near the edge of an explosion. For Janus it rises from 15% to 50%, even as the blast shrinks. Impulse controls knockback. Build time measures work, so more builders can shorten the wait.</p>
+<div class="heading"><h2>Unit changes</h2><output id="count" aria-live="polite">68 units</output></div>
+<div class="toolbar">
+<input type="search" id="query" aria-label="Search units and changes" placeholder="Search units or stats…">
+<select id="side" aria-label="Faction"><option value="">All factions</option><option>Armada</option><option>Cortex</option><option>Legion</option></select>
+<select id="tag" aria-label="Impact"><option value="">All impacts</option><option>Buff</option><option>Nerf</option><option>Mixed</option></select>
+<button id="expand">Show all stats</button></div>
+<div id="list"><article id="armfido" data-tag="Nerf" data-side="Armada">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69ca502a662bdbd1a4d1bdaf_armfido.webp"><div><small>Armada · T2</small><h3>Hound</h3></div><b class="Nerf">Nerf</b></div>
+<p>The Hound pays more for a weaker shot and a longer reload. It also turns more slowly, so switching direction while skirmishing is riskier.</p><details><summary>Technical changes <span>10</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Build time<small></small></th><td>6,500</td><td>7,000</td></tr>
+<tr><th scope="row">Energy cost<small></small></th><td>6,300</td><td>6,500</td></tr>
+<tr><th scope="row">Acceleration<small></small></th><td>0.138</td><td>0.13</td></tr>
+<tr><th scope="row">Braking<small></small></th><td>1.29375</td><td>1.2</td></tr>
+<tr><th scope="row">Metal cost<small></small></th><td>285</td><td>300</td></tr>
+<tr><th scope="row">Pivot speed limit<small></small></th><td>1.518</td><td>1.5</td></tr>
+<tr><th scope="row">Turn rate<small></small></th><td>1,138.5</td><td>900</td></tr>
+<tr><th scope="row">Direct DPS (approx.)<small></small></th><td>77</td><td>74</td></tr>
+<tr><th scope="row">Reload (s)<small>Weapon</small></th><td>3.3</td><td>3.4</td></tr>
+<tr><th scope="row">Base damage<small>Weapon</small></th><td>255</td><td>250</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/armfido">Official unit page ↗</a></details></article>
+<article id="armmav" data-tag="Buff" data-side="Armada">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69ca52446a34ccecd2cf5f78_armmav.webp"><div><small>Armada · T2</small><h3>Gunslinger</h3></div><b class="Buff">Buff</b></div>
+<p>Each hit does more damage and catches a wider group. Gunslingers are more dangerous straight out of the lab, especially against packed light units.</p><details><summary>Technical changes <span>7</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Acceleration<small></small></th><td>0.138</td><td>0.13</td></tr>
+<tr><th scope="row">Braking<small></small></th><td>0.43125</td><td>0.4</td></tr>
+<tr><th scope="row">Pivot speed limit<small></small></th><td>1.089</td><td>1.1</td></tr>
+<tr><th scope="row">Direct DPS (approx.)<small></small></th><td>265</td><td>300</td></tr>
+<tr><th scope="row">Blast area (AoE)<small>Weapon</small></th><td>24</td><td>36</td></tr>
+<tr><th scope="row">Base damage<small>Weapon</small></th><td>265</td><td>300</td></tr>
+<tr><th scope="row">Damage to aircraft<small>Weapon</small></th><td>65</td><td>70</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/armmav">Official unit page ↗</a></details></article>
+<article id="armfboy" data-tag="Mixed" data-side="Armada">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69ca4fd1cbe6c1beedd0f6f7_armfboy.webp"><div><small>Armada · T2</small><h3>Fatboy</h3></div><b class="Mixed">Mixed</b></div>
+<p>A smaller blast catches fewer enemies. The gun now aims at most 100 units ahead of a moving target, reducing the risk of firing deep into your own front line.</p><details><summary>Technical changes <span>5</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Acceleration<small></small></th><td>0.138</td><td>0.12</td></tr>
+<tr><th scope="row">Braking<small></small></th><td>0.43125</td><td>0.4</td></tr>
+<tr><th scope="row">Blast area (AoE)<small>Weapon</small></th><td>300</td><td>280</td></tr>
+<tr><th scope="row">Impulse factor<small>Weapon</small></th><td>0.9</td><td>1</td></tr>
+<tr><th scope="row">Aim lead limit<small>Weapon</small></th><td>Default</td><td>100</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/armfboy">Official unit page ↗</a></details></article>
+<article id="armmart" data-tag="Mixed" data-side="Armada">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69ca5724fee1992f301142cb_armmart.webp"><div><small>Armada · T2</small><h3>Mauser</h3></div><b class="Mixed">Mixed</b></div>
+<p>Cheaper, tougher and more accurate against buildings. A narrower firing arc and lower speed make repositioning harder. Near misses do much less damage to groups.</p><details><summary>Technical changes <span>11</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Health<small></small></th><td>1,070</td><td>1,200</td></tr>
+<tr><th scope="row">Acceleration<small></small></th><td>0.033</td><td>0.02</td></tr>
+<tr><th scope="row">Metal cost<small></small></th><td>320</td><td>260</td></tr>
+<tr><th scope="row">Speed<small></small></th><td>60</td><td>48</td></tr>
+<tr><th scope="row">Pivot speed limit<small></small></th><td>1.1946</td><td>1.19</td></tr>
+<tr><th scope="row">Direct DPS (approx.)<small></small></th><td>85</td><td>90</td></tr>
+<tr><th scope="row">Shot spread<small>Weapon</small></th><td>600</td><td>Removed</td></tr>
+<tr><th scope="row">Edge effectiveness<small>Weapon</small></th><td>0.65</td><td>0.15</td></tr>
+<tr><th scope="row">Reload (s)<small>Weapon</small></th><td>3.05</td><td>3</td></tr>
+<tr><th scope="row">Base damage<small>Weapon</small></th><td>260</td><td>270</td></tr>
+<tr><th scope="row">Firing arc (°)<small>Weapon</small></th><td>180</td><td>140</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/armmart">Official unit page ↗</a></details></article>
+<article id="cormart" data-tag="Mixed" data-side="Cortex">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69ca478ab8f818776a5bca33_cormart.webp"><div><small>Cortex · T2</small><h3>Quaker</h3></div><b class="Mixed">Mixed</b></div>
+<p>Cheaper, tougher and more accurate against buildings. A narrower firing arc and lower speed make repositioning harder. Near misses do much less damage to groups.</p><details><summary>Technical changes <span>10</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Health<small></small></th><td>1,200</td><td>1,400</td></tr>
+<tr><th scope="row">Acceleration<small></small></th><td>0.03</td><td>0.019</td></tr>
+<tr><th scope="row">Metal cost<small></small></th><td>400</td><td>320</td></tr>
+<tr><th scope="row">Speed<small></small></th><td>58</td><td>46</td></tr>
+<tr><th scope="row">Direct DPS (approx.)<small></small></th><td>84</td><td>89</td></tr>
+<tr><th scope="row">Shot spread<small>Weapon</small></th><td>640</td><td>Removed</td></tr>
+<tr><th scope="row">Edge effectiveness<small>Weapon</small></th><td>0.65</td><td>0.15</td></tr>
+<tr><th scope="row">Reload (s)<small>Weapon</small></th><td>5</td><td>6.1</td></tr>
+<tr><th scope="row">Base damage<small>Weapon</small></th><td>420</td><td>540</td></tr>
+<tr><th scope="row">Firing arc (°)<small>Weapon</small></th><td>180</td><td>140</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/cormart">Official unit page ↗</a></details></article>
+<article id="armraz" data-tag="Mixed" data-side="Armada">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69ca68542456db951a44aa6b_armraz.webp"><div><small>Armada · T3</small><h3>Razorback</h3></div><b class="Mixed">Mixed</b></div>
+<p>You can field one for 800 less metal. Each one is slower, less durable and deals less damage. Buying several to clear light units is more attractive than relying on one to win a duel.</p><details><summary>Technical changes <span>12</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Mass override<small></small></th><td>3,800</td><td>Removed</td></tr>
+<tr><th scope="row">Build time<small></small></th><td>120,000</td><td>100,000</td></tr>
+<tr><th scope="row">Energy cost<small></small></th><td>68,000</td><td>60,000</td></tr>
+<tr><th scope="row">Health<small></small></th><td>13,300</td><td>11,000</td></tr>
+<tr><th scope="row">Acceleration<small></small></th><td>0.2369</td><td>0.1</td></tr>
+<tr><th scope="row">Braking<small></small></th><td>0.9039</td><td>0.5</td></tr>
+<tr><th scope="row">Metal cost<small></small></th><td>3,800</td><td>3,000</td></tr>
+<tr><th scope="row">Speed<small></small></th><td>69</td><td>66</td></tr>
+<tr><th scope="row">Pivot speed limit<small></small></th><td>1.518</td><td>1.5</td></tr>
+<tr><th scope="row">Direct DPS (approx.)<small></small></th><td>1,050</td><td>850</td></tr>
+<tr><th scope="row">Base damage<small>Weapon</small></th><td>105</td><td>85</td></tr>
+<tr><th scope="row">Damage to aircraft<small>Weapon</small></th><td>20</td><td>16</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/armraz">Official unit page ↗</a></details></article>
+<article id="corgol" data-tag="Mixed" data-side="Cortex">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69ca4666f99a235d4b6831b3_corgol.webp"><div><small>Cortex · T2</small><h3>Tzar</h3></div><b class="Mixed">Mixed</b></div>
+<p>The extra 2,200 HP makes it easier to cross open ground under fire. You pay more and hit a smaller area. Capped aim lead reduces the chance of shells landing among friendly units.</p><details><summary>Technical changes <span>9</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Build time<small></small></th><td>40,000</td><td>50,000</td></tr>
+<tr><th scope="row">Energy cost<small></small></th><td>28,000</td><td>30,000</td></tr>
+<tr><th scope="row">Health<small></small></th><td>7,800</td><td>10,000</td></tr>
+<tr><th scope="row">Acceleration<small></small></th><td>0.01018</td><td>0.011</td></tr>
+<tr><th scope="row">Metal cost<small></small></th><td>1,650</td><td>2,000</td></tr>
+<tr><th scope="row">Blast area (AoE)<small>Weapon</small></th><td>292</td><td>260</td></tr>
+<tr><th scope="row">Crater size<small>Weapon</small></th><td>292</td><td>260</td></tr>
+<tr><th scope="row">Impulse factor<small>Weapon</small></th><td>0.9</td><td>1</td></tr>
+<tr><th scope="row">Aim lead limit<small>Weapon</small></th><td>Default</td><td>100</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/corgol">Official unit page ↗</a></details></article>
+<article id="corshiva" data-tag="Mixed" data-side="Cortex">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69ca696e6525388f34338ce3_corshiva.webp"><div><small>Cortex · T3</small><h3>Shiva</h3></div><b class="Mixed">Mixed</b></div>
+<p>The missile hits harder from farther away. Up close the cannon fires less often and leads targets less aggressively. More health comes with higher costs and a slower advance.</p><details><summary>Technical changes <span>14</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Build time<small></small></th><td>40,000</td><td>60,000</td></tr>
+<tr><th scope="row">Energy cost<small></small></th><td>23,000</td><td>28,000</td></tr>
+<tr><th scope="row">Health<small></small></th><td>9,400</td><td>10,000</td></tr>
+<tr><th scope="row">Acceleration<small></small></th><td>0.03</td><td>0.04</td></tr>
+<tr><th scope="row">Braking<small></small></th><td>0.8211</td><td>0.8</td></tr>
+<tr><th scope="row">Metal cost<small></small></th><td>1,700</td><td>1,900</td></tr>
+<tr><th scope="row">Speed<small></small></th><td>48</td><td>45</td></tr>
+<tr><th scope="row">Pivot speed limit<small></small></th><td>1.0626</td><td>1</td></tr>
+<tr><th scope="row">Direct DPS (approx.)<small></small></th><td>407</td><td>394</td></tr>
+<tr><th scope="row">Impulse factor<small>Cannon</small></th><td>0.8</td><td>1</td></tr>
+<tr><th scope="row">Aim lead limit<small>Cannon</small></th><td>Default</td><td>100</td></tr>
+<tr><th scope="row">Reload (s)<small>Cannon</small></th><td>2</td><td>2.2</td></tr>
+<tr><th scope="row">Range<small>Missile</small></th><td>800</td><td>900</td></tr>
+<tr><th scope="row">Base damage<small>Missile</small></th><td>750</td><td>850</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/corshiva">Official unit page ↗</a></details></article>
+<article id="armbanth" data-tag="Mixed" data-side="Armada">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69d3859b6eceb75ff00d9e2d_armbanth.webp"><div><small>Armada · T3</small><h3>Titan</h3></div><b class="Mixed">Mixed</b></div>
+<p>The missile reaches farther, but the Titan takes much longer to get moving and turn around. Pick your approach before committing.</p><details><summary>Technical changes <span>7</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Acceleration<small></small></th><td>0.11845</td><td>0.04</td></tr>
+<tr><th scope="row">Braking<small></small></th><td>0.7521</td><td>0.75</td></tr>
+<tr><th scope="row">Speed<small></small></th><td>45.6</td><td>45</td></tr>
+<tr><th scope="row">Turn rate<small></small></th><td>1,214.40002</td><td>500</td></tr>
+<tr><th scope="row">Range<small>Missile</small></th><td>860</td><td>1,000</td></tr>
+<tr><th scope="row">Projectile acceleration<small>Missile</small></th><td>250</td><td>220</td></tr>
+<tr><th scope="row">Weapon timer<small>Missile</small></th><td>0.9</td><td>1</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/armbanth">Official unit page ↗</a></details></article>
+<article id="corkorg" data-tag="Mixed" data-side="Cortex">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69d385c24933b88e73c9ac6a_corkorg.webp"><div><small>Cortex · T3</small><h3>Juggernaut</h3></div><b class="Mixed">Mixed</b></div>
+<p>Longer missile reach helps on approach. The smaller riot blast pushes harder and retains more damage at the edge. Slower acceleration and turning make flanking it easier.</p><details><summary>Technical changes <span>9</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Acceleration<small></small></th><td>0.1242</td><td>0.04</td></tr>
+<tr><th scope="row">Braking<small></small></th><td>0.8211</td><td>0.82</td></tr>
+<tr><th scope="row">Turn rate<small></small></th><td>437</td><td>400</td></tr>
+<tr><th scope="row">Blast area (AoE)<small>Riot cannon</small></th><td>112</td><td>100</td></tr>
+<tr><th scope="row">Edge effectiveness<small>Riot cannon</small></th><td>0.65</td><td>0.9</td></tr>
+<tr><th scope="row">Impulse factor<small>Riot cannon</small></th><td>0.8</td><td>2</td></tr>
+<tr><th scope="row">Range<small>Missile</small></th><td>950</td><td>1,100</td></tr>
+<tr><th scope="row">Projectile acceleration<small>Missile</small></th><td>250</td><td>220</td></tr>
+<tr><th scope="row">Weapon timer<small>Missile</small></th><td>0.9</td><td>1</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/corkorg">Official unit page ↗</a></details></article>
+<article id="armmar" data-tag="Mixed" data-side="Armada">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69ca682e3b32d65ff570495c_armmar.webp"><div><small>Armada · T3</small><h3>Marauder</h3></div><b class="Mixed">Mixed</b></div>
+<p>The Gauss guns hit a wider area, shove harder and track moving targets better. The Marauder loses some speed and takes longer to turn.</p><details><summary>Technical changes <span>12</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Mass override<small></small></th><td>970</td><td>Removed</td></tr>
+<tr><th scope="row">Acceleration<small></small></th><td>0.253</td><td>0.25</td></tr>
+<tr><th scope="row">Braking<small></small></th><td>0.8211</td><td>0.8</td></tr>
+<tr><th scope="row">Speed<small></small></th><td>94.5</td><td>92</td></tr>
+<tr><th scope="row">Turn rate<small></small></th><td>1,214.40002</td><td>800</td></tr>
+<tr><th scope="row">Ignition chance<small>Gauss gun</small></th><td>5</td><td>Removed</td></tr>
+<tr><th scope="row">Moving target error<small>Gauss gun</small></th><td>0.15</td><td>Removed</td></tr>
+<tr><th scope="row">Weapon timer<small>Gauss gun</small></th><td>2</td><td>Removed</td></tr>
+<tr><th scope="row">Blast area (AoE)<small>Gauss gun</small></th><td>12</td><td>36</td></tr>
+<tr><th scope="row">Impulse factor<small>Gauss gun</small></th><td>0.123</td><td>1.1</td></tr>
+<tr><th scope="row">Aim prediction<small>Gauss gun</small></th><td>Default</td><td>0.3</td></tr>
+<tr><th scope="row">Cylindrical targeting<small>Gauss gun</small></th><td>Default</td><td>1</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/armmar">Official unit page ↗</a></details></article>
+<article id="armvang" data-tag="Mixed" data-side="Armada">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69ca687b65c9971014d06d34_armvang.webp"><div><small>Armada · T3</small><h3>Vanguard</h3></div><b class="Mixed">Mixed</b></div>
+<p>A direct hit hurts more and the shell reaches a wider area, but units near the edge take much less damage. Aim for the centre of a formation.</p><details><summary>Technical changes <span>10</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Turn rate<small></small></th><td>265.64999</td><td>265</td></tr>
+<tr><th scope="row">Direct DPS (approx.)<small></small></th><td>158</td><td>163</td></tr>
+<tr><th scope="row">Blast area (AoE)<small>High arc</small></th><td>192</td><td>220</td></tr>
+<tr><th scope="row">Edge effectiveness<small>High arc</small></th><td>0.65</td><td>0.15</td></tr>
+<tr><th scope="row">Impulse factor<small>High arc</small></th><td>0.5</td><td>1.5</td></tr>
+<tr><th scope="row">Base damage<small>High arc</small></th><td>1,265</td><td>1,300</td></tr>
+<tr><th scope="row">Blast area (AoE)<small>Low arc</small></th><td>192</td><td>220</td></tr>
+<tr><th scope="row">Edge effectiveness<small>Low arc</small></th><td>0.65</td><td>0.15</td></tr>
+<tr><th scope="row">Impulse factor<small>Low arc</small></th><td>0.5</td><td>1</td></tr>
+<tr><th scope="row">Base damage<small>Low arc</small></th><td>1,265</td><td>1,300</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/armvang">Official unit page ↗</a></details></article>
+<article id="corcat" data-tag="Mixed" data-side="Cortex">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69ca68a210a368118cf643da_corcat.webp"><div><small>Cortex · T3</small><h3>Catapult</h3></div><b class="Mixed">Mixed</b></div>
+<p>Rockets cover a little more ground and push harder, but do less damage near the edge. Concentrated fire still matters.</p><details><summary>Technical changes <span>4</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Turn rate<small></small></th><td>525.84998</td><td>525</td></tr>
+<tr><th scope="row">Blast area (AoE)<small>Weapon</small></th><td>96</td><td>104</td></tr>
+<tr><th scope="row">Edge effectiveness<small>Weapon</small></th><td>0.65</td><td>0.5</td></tr>
+<tr><th scope="row">Impulse factor<small>Weapon</small></th><td>0.6</td><td>1</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/corcat">Official unit page ↗</a></details></article>
+<article id="corkarg" data-tag="Mixed" data-side="Cortex">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69ca691eda664ee3f9406f29_corkarg.webp"><div><small>Cortex · T3</small><h3>Karganeth</h3></div><b class="Mixed">Mixed</b></div>
+<p>A smaller explosion catches fewer units. Those just inside its edge take a bigger share of the hit. This rewards firing at tight groups.</p><details><summary>Technical changes <span>2</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Blast area (AoE)<small>Primary missile</small></th><td>64</td><td>56</td></tr>
+<tr><th scope="row">Edge effectiveness<small>Primary missile</small></th><td>0.15</td><td>0.5</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/corkarg">Official unit page ↗</a></details></article>
+<article id="corape" data-tag="Mixed" data-side="Cortex">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69ca4f4dd1ce72b2a187920c_corape.webp"><div><small>Cortex · T2</small><h3>Wasp</h3></div><b class="Mixed">Mixed</b></div>
+<p>A smaller explosion catches fewer units. Those just inside its edge take a bigger share of the hit. This rewards firing at tight groups.</p><details><summary>Technical changes <span>2</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Blast area (AoE)<small>Weapon</small></th><td>128</td><td>108</td></tr>
+<tr><th scope="row">Edge effectiveness<small>Weapon</small></th><td>0.15</td><td>0.5</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/corape">Official unit page ↗</a></details></article>
+<article id="armjanus" data-tag="Mixed" data-side="Armada">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69ca515c8f181bde4463c1b2_armjanus.webp"><div><small>Armada · T1</small><h3>Janus</h3></div><b class="Mixed">Mixed</b></div>
+<p>A smaller explosion catches fewer units. Those just inside its edge take a bigger share of the hit. This rewards firing at tight groups.</p><details><summary>Technical changes <span>4</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Pivot speed limit<small></small></th><td>1.29228</td><td>1.3</td></tr>
+<tr><th scope="row">Blast area (AoE)<small>Weapon</small></th><td>128</td><td>108</td></tr>
+<tr><th scope="row">Edge effectiveness<small>Weapon</small></th><td>0.15</td><td>0.5</td></tr>
+<tr><th scope="row">Impulse factor<small>Weapon</small></th><td>1.015</td><td>1</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/armjanus">Official unit page ↗</a></details></article>
+<article id="armliche" data-tag="Mixed" data-side="Armada">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69ca51c065f453dc433ea8e2_armliche.webp"><div><small>Armada · T2</small><h3>Liche</h3></div><b class="Mixed">Mixed</b></div>
+<p>Both attack variants cover more ground. Targets on the fringe take a smaller share of the blast.</p><details><summary>Technical changes <span>6</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Blast area (AoE)<small>Missile</small></th><td>256</td><td>280</td></tr>
+<tr><th scope="row">Crater size<small>Missile</small></th><td>512</td><td>280</td></tr>
+<tr><th scope="row">Edge effectiveness<small>Missile</small></th><td>0.65</td><td>0.5</td></tr>
+<tr><th scope="row">Blast area (AoE)<small>Bomb</small></th><td>256</td><td>280</td></tr>
+<tr><th scope="row">Crater size<small>Bomb</small></th><td>256</td><td>280</td></tr>
+<tr><th scope="row">Edge effectiveness<small>Bomb</small></th><td>0.65</td><td>0.5</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/armliche">Official unit page ↗</a></details></article>
+<article id="armsptk" data-tag="Mixed" data-side="Armada">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69ca549d31ddb30e8dcbe971_armsptk.webp"><div><small>Armada · T2</small><h3>Recluse</h3></div><b class="Mixed">Mixed</b></div>
+<p>The rockets reach a wider area but lose damage towards the edge. A longer pause between volleys gives survivors more time to close in.</p><details><summary>Technical changes <span>4</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Direct DPS (approx.)<small></small></th><td>160</td><td>154</td></tr>
+<tr><th scope="row">Blast area (AoE)<small>Weapon</small></th><td>90</td><td>100</td></tr>
+<tr><th scope="row">Edge effectiveness<small>Weapon</small></th><td>0.65</td><td>0.5</td></tr>
+<tr><th scope="row">Reload (s)<small>Weapon</small></th><td>3.75</td><td>3.9</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/armsptk">Official unit page ↗</a></details></article>
+<article id="corban" data-tag="Mixed" data-side="Cortex">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69ca50aa6a34ccecd2ceeebc_corban.webp"><div><small>Cortex · T2</small><h3>Banisher</h3></div><b class="Mixed">Mixed</b></div>
+<p>A slightly wider blast and stronger push come with a small drop in damage near the perimeter.</p><details><summary>Technical changes <span>3</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Blast area (AoE)<small>Weapon</small></th><td>128</td><td>130</td></tr>
+<tr><th scope="row">Edge effectiveness<small>Weapon</small></th><td>0.55</td><td>0.5</td></tr>
+<tr><th scope="row">Impulse factor<small>Weapon</small></th><td>0.9</td><td>1</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/corban">Official unit page ↗</a></details></article>
+<article id="armvader" data-tag="Nerf" data-side="Armada">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69ca559b11e6aa81a1bfa48c_armvader.webp"><div><small>Armada · T2</small><h3>Tumbleweed</h3></div><b class="Nerf">Nerf</b></div>
+<p>The slower approach gives defenders more time to shoot the bomb before it makes contact.</p><details><summary>Technical changes <span>3</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Acceleration<small></small></th><td>0.1518</td><td>0.15</td></tr>
+<tr><th scope="row">Braking<small></small></th><td>0.5589</td><td>0.5</td></tr>
+<tr><th scope="row">Speed<small></small></th><td>84</td><td>75</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/armvader">Official unit page ↗</a></details></article>
+<article id="corroach" data-tag="Nerf" data-side="Cortex">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69ca490a78b7f2c380b5332b_corroach.webp"><div><small>Cortex · T2</small><h3>Bedbug</h3></div><b class="Nerf">Nerf</b></div>
+<p>The slower approach gives defenders more time to shoot the bomb before it makes contact.</p><details><summary>Technical changes <span>4</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Acceleration<small></small></th><td>0.138</td><td>0.13</td></tr>
+<tr><th scope="row">Braking<small></small></th><td>0.5175</td><td>0.5</td></tr>
+<tr><th scope="row">Speed<small></small></th><td>76</td><td>68</td></tr>
+<tr><th scope="row">Turn rate<small></small></th><td>1,733.04993</td><td>1,700</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/corroach">Official unit page ↗</a></details></article>
+<article id="legsnapper" data-tag="Nerf" data-side="Legion">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69c9c2cd156b41059c07597a_legsnapper.webp"><div><small>Legion · T2</small><h3>Snapper</h3></div><b class="Nerf">Nerf</b></div>
+<p>The slower approach gives defenders more time to shoot the bomb before it makes contact.</p><details><summary>Technical changes <span>1</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Speed<small></small></th><td>81</td><td>72</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/legsnapper">Official unit page ↗</a></details></article>
+<article id="armamb" data-tag="Mixed" data-side="Armada">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69d2d593cf3cef8bf45c991f_armamb.webp"><div><small>Armada · T2</small><h3>Rattlesnake</h3></div><b class="Mixed">Mixed</b></div>
+<p>Glancing hits do less damage. Both firing arcs push harder, particularly high shots, so a surviving unit may get knocked out of formation.</p><details><summary>Technical changes <span>4</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Edge effectiveness<small>Low arc</small></th><td>0.4</td><td>0.15</td></tr>
+<tr><th scope="row">Impulse factor<small>Low arc</small></th><td>0.5</td><td>1</td></tr>
+<tr><th scope="row">Edge effectiveness<small>High arc</small></th><td>0.4</td><td>0.15</td></tr>
+<tr><th scope="row">Impulse factor<small>High arc</small></th><td>0.5</td><td>1.5</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/armamb">Official unit page ↗</a></details></article>
+<article id="cortoast" data-tag="Mixed" data-side="Cortex">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69ca4ad678b7f2c380b68c5c_cortoast.webp"><div><small>Cortex · T2</small><h3>Persecutor</h3></div><b class="Mixed">Mixed</b></div>
+<p>High and low shots push harder but lose damage at the edge. Ships now use the normal damage value, which was already equal to their special value.</p><details><summary>Technical changes <span>8</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Edge effectiveness<small>Low arc</small></th><td>0.4</td><td>0.15</td></tr>
+<tr><th scope="row">Impulse factor<small>Low arc</small></th><td>0.5</td><td>1</td></tr>
+<tr><th scope="row">Heavy ship override<small>Low arc</small></th><td>420</td><td>Removed</td></tr>
+<tr><th scope="row">Light ship override<small>Low arc</small></th><td>420</td><td>Removed</td></tr>
+<tr><th scope="row">Edge effectiveness<small>High arc</small></th><td>0.4</td><td>0.15</td></tr>
+<tr><th scope="row">Impulse factor<small>High arc</small></th><td>0.5</td><td>1.5</td></tr>
+<tr><th scope="row">Heavy ship override<small>High arc</small></th><td>420</td><td>Removed</td></tr>
+<tr><th scope="row">Light ship override<small>High arc</small></th><td>420</td><td>Removed</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/cortoast">Official unit page ↗</a></details></article>
+<article id="armguard" data-tag="Mixed" data-side="Armada">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69ca50eddba8eaed49e41649_armguard.webp"><div><small>Armada · T1</small><h3>Gauntlet</h3></div><b class="Mixed">Mixed</b></div>
+<p>Less metal and more health make this easier to afford and harder to destroy. Construction takes more work. Slower shells and weaker outer splash give moving units a better chance to escape. High shots follow a lower arc.</p><details><summary>Technical changes <span>15</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Build time<small></small></th><td>19,300</td><td>21,000</td></tr>
+<tr><th scope="row">Energy cost<small></small></th><td>12,500</td><td>12,000</td></tr>
+<tr><th scope="row">Health<small></small></th><td>3,050</td><td>3,400</td></tr>
+<tr><th scope="row">Metal cost<small></small></th><td>1,250</td><td>1,100</td></tr>
+<tr><th scope="row">Direct DPS (approx.)<small></small></th><td>105</td><td>103</td></tr>
+<tr><th scope="row">Edge effectiveness<small>Low arc</small></th><td>0.4</td><td>0.15</td></tr>
+<tr><th scope="row">Impulse factor<small>Low arc</small></th><td>0.5</td><td>1</td></tr>
+<tr><th scope="row">Reload (s)<small>Low arc</small></th><td>2.85</td><td>2.9</td></tr>
+<tr><th scope="row">Projectile speed<small>Low arc</small></th><td>450</td><td>430</td></tr>
+<tr><th scope="row">Gravity override<small>High arc</small></th><td>0.289</td><td>Removed</td></tr>
+<tr><th scope="row">Edge effectiveness<small>High arc</small></th><td>0.4</td><td>0.15</td></tr>
+<tr><th scope="row">Impulse factor<small>High arc</small></th><td>1.4</td><td>1.5</td></tr>
+<tr><th scope="row">Reload (s)<small>High arc</small></th><td>2.85</td><td>2.9</td></tr>
+<tr><th scope="row">Projectile speed<small>High arc</small></th><td>600</td><td>430</td></tr>
+<tr><th scope="row">Projectile speed<small>Trajectory check</small></th><td>450</td><td>430</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/armguard">Official unit page ↗</a></details></article>
+<article id="corpun" data-tag="Mixed" data-side="Cortex">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69ca48b039daa662983f17d6_corpun.webp"><div><small>Cortex · T1</small><h3>Agitator</h3></div><b class="Mixed">Mixed</b></div>
+<p>Less metal and more health make this easier to afford and harder to destroy. Construction takes more work. Slower shells and weaker outer splash give moving units a better chance to escape. High shots follow a lower arc.</p><details><summary>Technical changes <span>15</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Build time<small></small></th><td>17,400</td><td>22,000</td></tr>
+<tr><th scope="row">Energy cost<small></small></th><td>13,500</td><td>13,000</td></tr>
+<tr><th scope="row">Health<small></small></th><td>3,250</td><td>3,800</td></tr>
+<tr><th scope="row">Metal cost<small></small></th><td>1,300</td><td>1,150</td></tr>
+<tr><th scope="row">Direct DPS (approx.)<small></small></th><td>111</td><td>109</td></tr>
+<tr><th scope="row">Edge effectiveness<small>Low arc</small></th><td>0.4</td><td>0.15</td></tr>
+<tr><th scope="row">Impulse factor<small>Low arc</small></th><td>0.5</td><td>1</td></tr>
+<tr><th scope="row">Reload (s)<small>Low arc</small></th><td>3.16667</td><td>3.2</td></tr>
+<tr><th scope="row">Projectile speed<small>Low arc</small></th><td>450</td><td>430</td></tr>
+<tr><th scope="row">Gravity override<small>High arc</small></th><td>0.289</td><td>Removed</td></tr>
+<tr><th scope="row">Edge effectiveness<small>High arc</small></th><td>0.4</td><td>0.15</td></tr>
+<tr><th scope="row">Impulse factor<small>High arc</small></th><td>1.4</td><td>1.5</td></tr>
+<tr><th scope="row">Reload (s)<small>High arc</small></th><td>3.16667</td><td>3.2</td></tr>
+<tr><th scope="row">Projectile speed<small>High arc</small></th><td>600</td><td>430</td></tr>
+<tr><th scope="row">Projectile speed<small>Trajectory check</small></th><td>450</td><td>430</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/corpun">Official unit page ↗</a></details></article>
+<article id="corbhmth" data-tag="Mixed" data-side="Cortex">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69ca51008fde47470fcf410b_corbhmth.webp"><div><small>Cortex · T2</small><h3>Cerberus</h3></div><b class="Mixed">Mixed</b></div>
+<p>Each of the three guns hits harder. Total direct damage rises, but the steep falloff makes scattered targets much harder to clear with splash.</p><details><summary>Technical changes <span>9</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Build time<small></small></th><td>59,600</td><td>60,000</td></tr>
+<tr><th scope="row">Direct DPS (approx.)<small></small></th><td>324</td><td>357</td></tr>
+<tr><th scope="row">Shot spread<small>Weapon</small></th><td>780</td><td>500</td></tr>
+<tr><th scope="row">Blast area (AoE)<small>Weapon</small></th><td>192</td><td>200</td></tr>
+<tr><th scope="row">Edge effectiveness<small>Weapon</small></th><td>0.85</td><td>0.15</td></tr>
+<tr><th scope="row">Impulse factor<small>Weapon</small></th><td>0.8</td><td>1</td></tr>
+<tr><th scope="row">Reload (s)<small>Weapon</small></th><td>4.166</td><td>4.2</td></tr>
+<tr><th scope="row">Projectile speed<small>Weapon</small></th><td>620</td><td>550</td></tr>
+<tr><th scope="row">Base damage<small>Weapon</small></th><td>450</td><td>500</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/corbhmth">Official unit page ↗</a></details></article>
+<article id="corfdoom" data-tag="Mixed" data-side="Cortex">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69ca455ee7553615f98b1eb5_corfdoom.webp"><div><small>Cortex · T2</small><h3>Devastator</h3></div><b class="Mixed">Mixed</b></div>
+<p>The plasma gun pushes units harder but does less damage on glancing hits. The two lasers are unchanged.</p><details><summary>Technical changes <span>2</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Edge effectiveness<small>Plasma</small></th><td>0.4</td><td>0.15</td></tr>
+<tr><th scope="row">Impulse factor<small>Plasma</small></th><td>0.5</td><td>1</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/corfdoom">Official unit page ↗</a></details></article>
+<article id="armbrtha" data-tag="Buff" data-side="Armada">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69ca4e5e78b7f2c380b7a1e9_armbrtha.webp"><div><small>Armada · T2</small><h3>Basilica</h3></div><b class="Buff">Buff</b></div>
+<p>Shells push surviving units farther. This can break up a formation without adding any direct damage.</p><details><summary>Technical changes <span>1</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Impulse factor<small>Weapon</small></th><td>1.1</td><td>1.5</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/armbrtha">Official unit page ↗</a></details></article>
+<article id="armvulc" data-tag="Buff" data-side="Armada">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69ca88f5b773338561e46774_armvulc.webp"><div><small>Armada · T2</small><h3>Ragnarok</h3></div><b class="Buff">Buff</b></div>
+<p>Shells push surviving units farther. This can break up a formation without adding any direct damage.</p><details><summary>Technical changes <span>1</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Impulse factor<small>Weapon</small></th><td>1.1</td><td>1.5</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/armvulc">Official unit page ↗</a></details></article>
+<article id="corbuzz" data-tag="Buff" data-side="Cortex">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69ca891bb773338561e486b7_corbuzz.webp"><div><small>Cortex · T2</small><h3>Calamity</h3></div><b class="Buff">Buff</b></div>
+<p>Shells push surviving units farther. This can break up a formation without adding any direct damage.</p><details><summary>Technical changes <span>1</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Impulse factor<small>Weapon</small></th><td>1.1</td><td>1.5</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/corbuzz">Official unit page ↗</a></details></article>
+<article id="corint" data-tag="Buff" data-side="Cortex">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69ca46e18eddae4dbbfcc883_corint.webp"><div><small>Cortex · T2</small><h3>Basilisk</h3></div><b class="Buff">Buff</b></div>
+<p>Shells push surviving units farther. This can break up a formation without adding any direct damage.</p><details><summary>Technical changes <span>1</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Impulse factor<small>Weapon</small></th><td>1.1</td><td>1.5</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/corint">Official unit page ↗</a></details></article>
+<article id="armpb" data-tag="Buff" data-side="Armada">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69d2d5bd78fa7f68fd73484d_armpb.webp"><div><small>Armada · T2</small><h3>Pit Bull</h3></div><b class="Buff">Buff</b></div>
+<p>The gun pushes much harder, loses its moving-target aim penalty and deals full damage to heavy ships.</p><details><summary>Technical changes <span>3</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Moving target error<small>Weapon</small></th><td>0.2</td><td>Removed</td></tr>
+<tr><th scope="row">Impulse factor<small>Weapon</small></th><td>0.123</td><td>1.1</td></tr>
+<tr><th scope="row">Heavy ship override<small>Weapon</small></th><td>472.5</td><td>Removed</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/armpb">Official unit page ↗</a></details></article>
+<article id="corvipe" data-tag="Buff" data-side="Cortex">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69ca4b90310dfb62c6d15909_corvipe.webp"><div><small>Cortex · T2</small><h3>Scorpion</h3></div><b class="Buff">Buff</b></div>
+<p>Heavy ships take full damage and the moving-target aim penalty is gone. That improves coastal defence even though the headline DPS stays the same.</p><details><summary>Technical changes <span>2</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Moving target error<small>Weapon</small></th><td>0.2</td><td>Removed</td></tr>
+<tr><th scope="row">Heavy ship override<small>Weapon</small></th><td>577.5</td><td>Removed</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/corvipe">Official unit page ↗</a></details></article>
+<article id="armkraken" data-tag="Buff" data-side="Armada">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69ca519076b5961dd50fbf88_armkraken.webp"><div><small>Armada · T2</small><h3>Gorgon</h3></div><b class="Buff">Buff</b></div>
+<p>A wider hit and stronger push make the gun more disruptive against packed targets.</p><details><summary>Technical changes <span>2</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Blast area (AoE)<small>Gauss gun</small></th><td>12</td><td>24</td></tr>
+<tr><th scope="row">Impulse factor<small>Gauss gun</small></th><td>0.123</td><td>1.1</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/armkraken">Official unit page ↗</a></details></article>
+<article id="corlevlr" data-tag="Nerf" data-side="Cortex">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69ca473e9b1f474bb219cdb4_corlevlr.webp"><div><small>Cortex · T1</small><h3>Pounder</h3></div><b class="Nerf">Nerf</b></div>
+<p>A hit deals 20 less damage. The higher impulse multiplier compensates for that loss, leaving the actual shove almost unchanged.</p><details><summary>Technical changes <span>5</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Acceleration<small></small></th><td>0.01654</td><td>0.016</td></tr>
+<tr><th scope="row">Pivot speed limit<small></small></th><td>0.94149</td><td>0.95</td></tr>
+<tr><th scope="row">Direct DPS (approx.)<small></small></th><td>106</td><td>94</td></tr>
+<tr><th scope="row">Impulse factor<small>Weapon</small></th><td>1.8</td><td>2</td></tr>
+<tr><th scope="row">Base damage<small>Weapon</small></th><td>190</td><td>170</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/corlevlr">Official unit page ↗</a></details></article>
+<article id="armbull" data-tag="Mixed" data-side="Armada">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69ca56adc22f1697aaa3053d_armbull.webp"><div><small>Armada · T2</small><h3>Bull</h3></div><b class="Mixed">Mixed</b></div>
+<p>More health and better aim against moving targets help it fight on the move. Each tank costs more and takes longer to build.</p><details><summary>Technical changes <span>7</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Build time<small></small></th><td>23,000</td><td>25,000</td></tr>
+<tr><th scope="row">Energy cost<small></small></th><td>13,000</td><td>14,000</td></tr>
+<tr><th scope="row">Health<small></small></th><td>4,650</td><td>5,100</td></tr>
+<tr><th scope="row">Acceleration<small></small></th><td>0.03542</td><td>0.035</td></tr>
+<tr><th scope="row">Metal cost<small></small></th><td>950</td><td>1,000</td></tr>
+<tr><th scope="row">Pivot speed limit<small></small></th><td>1.6104</td><td>1.6</td></tr>
+<tr><th scope="row">Aim prediction<small>Weapon</small></th><td>Default</td><td>0.4</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/armbull">Official unit page ↗</a></details></article>
+<article id="armlatnk" data-tag="Buff" data-side="Armada">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69ca51b5d8ff18540c98b2fa_armlatnk.webp"><div><small>Armada · T2</small><h3>Jaguar</h3></div><b class="Buff">Buff</b></div>
+<p>An extra 90 HP gives the Jaguar a little more room to survive a raid.</p><details><summary>Technical changes <span>4</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Health<small></small></th><td>1,060</td><td>1,150</td></tr>
+<tr><th scope="row">Acceleration<small></small></th><td>0.05833</td><td>0.06</td></tr>
+<tr><th scope="row">Braking<small></small></th><td>0.11666</td><td>0.12</td></tr>
+<tr><th scope="row">Pivot speed limit<small></small></th><td>2.19516</td><td>2.2</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/armlatnk">Official unit page ↗</a></details></article>
+<article id="cortrem" data-tag="Buff" data-side="Cortex">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69ca4ae29173eda2551ca100_cortrem.webp"><div><small>Cortex · T2</small><h3>Tremor</h3></div><b class="Buff">Buff</b></div>
+<p>An extra 2,000 HP makes counterfire less punishing. The new trajectory fixes unreliable uphill shots while keeping flight time similar.</p><details><summary>Technical changes <span>6</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Health<small></small></th><td>3,000</td><td>5,000</td></tr>
+<tr><th scope="row">Speed<small></small></th><td>40.5</td><td>41</td></tr>
+<tr><th scope="row">Pivot speed limit<small></small></th><td>0.95832</td><td>0.96</td></tr>
+<tr><th scope="row">Turn rate<small></small></th><td>169.39999</td><td>169</td></tr>
+<tr><th scope="row">Gravity override<small>Weapon</small></th><td>0.1333</td><td>Removed</td></tr>
+<tr><th scope="row">Projectile speed<small>Weapon</small></th><td>420</td><td>460</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/cortrem">Official unit page ↗</a></details></article>
+<article id="armyork" data-tag="Nerf" data-side="Armada">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69ca55f287611496cbe278c4_armyork.webp"><div><small>Armada · T2</small><h3>Shredder</h3></div><b class="Nerf">Nerf</b></div>
+<p>The truck turns more slowly and fires fewer bursts per minute, leaving more time for aircraft to pass through.</p><details><summary>Technical changes <span>7</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Acceleration<small></small></th><td>0.06111</td><td>0.06</td></tr>
+<tr><th scope="row">Braking<small></small></th><td>0.12223</td><td>0.12</td></tr>
+<tr><th scope="row">Speed<small></small></th><td>70.5</td><td>70</td></tr>
+<tr><th scope="row">Pivot speed limit<small></small></th><td>1.63786</td><td>1.6</td></tr>
+<tr><th scope="row">Turn rate<small></small></th><td>618.20001</td><td>400</td></tr>
+<tr><th scope="row">Direct DPS (approx.)<small></small></th><td>273</td><td>250</td></tr>
+<tr><th scope="row">Reload (s)<small>Weapon</small></th><td>0.73333</td><td>0.8</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/armyork">Official unit page ↗</a></details></article>
+<article id="corsent" data-tag="Nerf" data-side="Cortex">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69ca4970719a52896e048daa_corsent.webp"><div><small>Cortex · T2</small><h3>Fury</h3></div><b class="Nerf">Nerf</b></div>
+<p>The truck turns more slowly and fires fewer bursts per minute, leaving more time for aircraft to pass through.</p><details><summary>Technical changes <span>6</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Acceleration<small></small></th><td>0.05823</td><td>0.058</td></tr>
+<tr><th scope="row">Braking<small></small></th><td>0.11647</td><td>0.11</td></tr>
+<tr><th scope="row">Pivot speed limit<small></small></th><td>1.6335</td><td>1.6</td></tr>
+<tr><th scope="row">Turn rate<small></small></th><td>591.79999</td><td>400</td></tr>
+<tr><th scope="row">Direct DPS (approx.)<small></small></th><td>273</td><td>250</td></tr>
+<tr><th scope="row">Reload (s)<small>Weapon</small></th><td>0.73333</td><td>0.8</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/corsent">Official unit page ↗</a></details></article>
+<article id="legvflak" data-tag="Nerf" data-side="Legion">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69c9c3a2760ed9e932bc3f66_legvflak.webp"><div><small>Legion · T2</small><h3>Charon</h3></div><b class="Nerf">Nerf</b></div>
+<p>The chassis turns more slowly. Its weapon reload is unchanged, so a Charon already in position keeps its firepower.</p><details><summary>Technical changes <span>1</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Turn rate<small></small></th><td>591.79999</td><td>400</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/legvflak">Official unit page ↗</a></details></article>
+<article id="armcv" data-tag="Nerf" data-side="Armada">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69ca4f10f6a619c99d73b551_armcv.webp"><div><small>Armada · T1</small><h3>Construction Vehicle</h3></div><b class="Nerf">Nerf</b></div>
+<p>Less health makes exposed builders easier to pick off. Escort them when expanding under fire.</p><details><summary>Technical changes <span>1</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Health<small></small></th><td>1,380</td><td>1,200</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/armcv">Official unit page ↗</a></details></article>
+<article id="corcv" data-tag="Nerf" data-side="Cortex">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69ca448d77778df9fe0ee418_corcv.webp"><div><small>Cortex · T1</small><h3>Construction Vehicle</h3></div><b class="Nerf">Nerf</b></div>
+<p>Less health makes exposed builders easier to pick off. Escort them when expanding under fire.</p><details><summary>Technical changes <span>1</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Health<small></small></th><td>1,430</td><td>1,250</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/corcv">Official unit page ↗</a></details></article>
+<article id="legcv" data-tag="Nerf" data-side="Legion">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69c9bf445c5fc4f0d687d0cb_legcv.webp"><div><small>Legion · T1</small><h3>Legion Construction Vehicle</h3></div><b class="Nerf">Nerf</b></div>
+<p>Less health makes exposed builders easier to pick off. Escort them when expanding under fire.</p><details><summary>Technical changes <span>1</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Health<small></small></th><td>1,330</td><td>1,150</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/legcv">Official unit page ↗</a></details></article>
+<article id="armmlv" data-tag="Mixed" data-side="Armada">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69ca3ea278b0bbdbfa3d1eba_armmlv.webp"><div><small>Armada · T1</small><h3>Groundhog</h3></div><b class="Mixed">Mixed</b></div>
+<p>Minelayers can now reclaim wrecks between jobs. They survive more damage but cost considerably more metal.</p><details><summary>Technical changes <span>4</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Build time<small></small></th><td>3,520</td><td>3,500</td></tr>
+<tr><th scope="row">Can reclaim<small></small></th><td>No</td><td>Yes</td></tr>
+<tr><th scope="row">Health<small></small></th><td>335</td><td>450</td></tr>
+<tr><th scope="row">Metal cost<small></small></th><td>57</td><td>90</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/armmlv">Official unit page ↗</a></details></article>
+<article id="cormlv" data-tag="Mixed" data-side="Cortex">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69ca48036070d8db1a6e96b0_cormlv.webp"><div><small>Cortex · T1</small><h3>Trapper</h3></div><b class="Mixed">Mixed</b></div>
+<p>Minelayers can now reclaim wrecks between jobs. They survive more damage but cost considerably more metal.</p><details><summary>Technical changes <span>4</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Build time<small></small></th><td>3,640</td><td>3,500</td></tr>
+<tr><th scope="row">Can reclaim<small></small></th><td>No</td><td>Yes</td></tr>
+<tr><th scope="row">Health<small></small></th><td>450</td><td>600</td></tr>
+<tr><th scope="row">Metal cost<small></small></th><td>65</td><td>95</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/cormlv">Official unit page ↗</a></details></article>
+<article id="legmlv" data-tag="Mixed" data-side="Legion">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69c9c1a6288e5d8081ae9ebc_legmlv.webp"><div><small>Legion · T1</small><h3>Sapper</h3></div><b class="Mixed">Mixed</b></div>
+<p>Minelayers can now reclaim wrecks between jobs. They survive more damage but cost considerably more metal.</p><details><summary>Technical changes <span>4</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Build time<small></small></th><td>3,640</td><td>3,500</td></tr>
+<tr><th scope="row">Can reclaim<small></small></th><td>No</td><td>Yes</td></tr>
+<tr><th scope="row">Health<small></small></th><td>210</td><td>350</td></tr>
+<tr><th scope="row">Metal cost<small></small></th><td>52</td><td>85</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/legmlv">Official unit page ↗</a></details></article>
+<article id="armmine3" data-tag="Buff" data-side="Armada">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69d2d6bc007c320d9a60fe9b_armmine3.webp"><div><small>Armada · T1</small><h3>Heavy Mine</h3></div><b class="Buff">Buff</b></div>
+<p>Less energy and less construction work make it quicker and cheaper to cover an approach with heavy mines.</p><details><summary>Technical changes <span>3</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Build time<small></small></th><td>700</td><td>500</td></tr>
+<tr><th scope="row">Energy cost<small></small></th><td>2,800</td><td>2,500</td></tr>
+<tr><th scope="row">Sight range<small></small></th><td>83.2</td><td>83</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/armmine3">Official unit page ↗</a></details></article>
+<article id="cormine3" data-tag="Buff" data-side="Cortex">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69d2d72147c288a9a1cfcf0b_cormine3.webp"><div><small>Cortex · T1</small><h3>Heavy Mine</h3></div><b class="Buff">Buff</b></div>
+<p>Less energy and less construction work make it quicker and cheaper to cover an approach with heavy mines.</p><details><summary>Technical changes <span>3</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Build time<small></small></th><td>700</td><td>500</td></tr>
+<tr><th scope="row">Energy cost<small></small></th><td>2,800</td><td>2,500</td></tr>
+<tr><th scope="row">Sight range<small></small></th><td>83.2</td><td>83</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/cormine3">Official unit page ↗</a></details></article>
+<article id="legmine3" data-tag="Buff" data-side="Legion">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69d2d7a1a75602953f0418b9_legmine3.webp"><div><small>Legion · T1</small><h3>Heavy Mine</h3></div><b class="Buff">Buff</b></div>
+<p>Less energy and less construction work make it quicker and cheaper to cover an approach with heavy mines.</p><details><summary>Technical changes <span>3</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Build time<small></small></th><td>700</td><td>500</td></tr>
+<tr><th scope="row">Energy cost<small></small></th><td>2,800</td><td>2,500</td></tr>
+<tr><th scope="row">Sight range<small></small></th><td>83.2</td><td>83</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/legmine3">Official unit page ↗</a></details></article>
+<article id="armmoho" data-tag="Nerf" data-side="Armada">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69ca52cd8fde47470fd03e59_armmoho.webp"><div><small>Armada · T2</small><h3>Advanced Metal Extractor</h3></div><b class="Nerf">Nerf</b></div>
+<p>Advanced extractors now cost the same across factions. Higher construction costs and less health make unprotected upgrades a bigger risk. Metal production is unchanged.</p><details><summary>Technical changes <span>4</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Build time<small></small></th><td>14,900</td><td>15,000</td></tr>
+<tr><th scope="row">Energy cost<small></small></th><td>7,700</td><td>9,000</td></tr>
+<tr><th scope="row">Health<small></small></th><td>2,800</td><td>2,400</td></tr>
+<tr><th scope="row">Metal cost<small></small></th><td>620</td><td>640</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/armmoho">Official unit page ↗</a></details></article>
+<article id="armuwmme" data-tag="Nerf" data-side="Armada">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69ca55756a34ccecd2d06b93_armuwmme.webp"><div><small>Armada · T2</small><h3>Naval Advanced Metal Extractor</h3></div><b class="Nerf">Nerf</b></div>
+<p>Advanced extractors now cost the same across factions. Higher construction costs and less health make unprotected upgrades a bigger risk. Metal production is unchanged.</p><details><summary>Technical changes <span>4</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Build time<small></small></th><td>14,900</td><td>15,000</td></tr>
+<tr><th scope="row">Energy cost<small></small></th><td>7,700</td><td>9,000</td></tr>
+<tr><th scope="row">Health<small></small></th><td>2,800</td><td>2,400</td></tr>
+<tr><th scope="row">Metal cost<small></small></th><td>620</td><td>640</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/armuwmme">Official unit page ↗</a></details></article>
+<article id="cormoho" data-tag="Nerf" data-side="Cortex">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69ca481b39daa662983ec057_cormoho.webp"><div><small>Cortex · T2</small><h3>Advanced Metal Extractor</h3></div><b class="Nerf">Nerf</b></div>
+<p>Advanced extractors now cost the same across factions. Higher construction costs and less health make unprotected upgrades a bigger risk. Metal production is unchanged.</p><details><summary>Technical changes <span>3</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Build time<small></small></th><td>14,100</td><td>15,000</td></tr>
+<tr><th scope="row">Energy cost<small></small></th><td>8,100</td><td>9,000</td></tr>
+<tr><th scope="row">Health<small></small></th><td>3,900</td><td>2,400</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/cormoho">Official unit page ↗</a></details></article>
+<article id="coruwmme" data-tag="Nerf" data-side="Cortex">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69ca4b489b1f474bb21b366c_coruwmme.webp"><div><small>Cortex · T2</small><h3>Naval Advanced Metal Extractor</h3></div><b class="Nerf">Nerf</b></div>
+<p>Advanced extractors now cost the same across factions. Higher construction costs and less health make unprotected upgrades a bigger risk. Metal production is unchanged.</p><details><summary>Technical changes <span>3</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Build time<small></small></th><td>14,100</td><td>15,000</td></tr>
+<tr><th scope="row">Energy cost<small></small></th><td>8,100</td><td>9,000</td></tr>
+<tr><th scope="row">Health<small></small></th><td>3,900</td><td>2,400</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/coruwmme">Official unit page ↗</a></details></article>
+<article id="legmoho" data-tag="Nerf" data-side="Legion">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69c9c1afbfdf062124d413b9_legmoho.webp"><div><small>Legion · T2</small><h3>Advanced Metal Extractor</h3></div><b class="Nerf">Nerf</b></div>
+<p>Advanced extractors now cost the same across factions. Higher construction costs and less health make unprotected upgrades a bigger risk. Metal production is unchanged.</p><details><summary>Technical changes <span>3</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Energy cost<small></small></th><td>8,100</td><td>9,000</td></tr>
+<tr><th scope="row">Build time<small></small></th><td>14,100</td><td>15,000</td></tr>
+<tr><th scope="row">Health<small></small></th><td>3,900</td><td>2,400</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/legmoho">Official unit page ↗</a></details></article>
+<article id="leganavalmex" data-tag="Nerf" data-side="Legion">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69c9bda0dc7862d9b5e4b28c_leganavalmex.webp"><div><small>Legion · T2</small><h3>Advanced Underwater Metal Extractor</h3></div><b class="Nerf">Nerf</b></div>
+<p>Advanced extractors now cost the same across factions. Higher construction costs and less health make unprotected upgrades a bigger risk. Metal production is unchanged.</p><details><summary>Technical changes <span>3</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Build time<small></small></th><td>14,100</td><td>15,000</td></tr>
+<tr><th scope="row">Energy cost<small></small></th><td>8,100</td><td>9,000</td></tr>
+<tr><th scope="row">Health<small></small></th><td>3,900</td><td>2,400</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/leganavalmex">Official unit page ↗</a></details></article>
+<article id="armasy" data-tag="Mixed" data-side="Armada">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69ca4dd265e1c8fdc3802a70_armasy.webp"><div><small>Armada · T2</small><h3>Advanced Shipyard</h3></div><b class="Mixed">Mixed</b></div>
+<p>You need 300 less metal to start the upgrade, but more energy and build power to finish it in the same time.</p><details><summary>Technical changes <span>4</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Build time<small></small></th><td>24,000</td><td>27,000</td></tr>
+<tr><th scope="row">Energy cost<small></small></th><td>9,700</td><td>15,000</td></tr>
+<tr><th scope="row">Metal cost<small></small></th><td>2,900</td><td>2,600</td></tr>
+<tr><th scope="row">Sight range<small></small></th><td>299</td><td>300</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/armasy">Official unit page ↗</a></details></article>
+<article id="corasy" data-tag="Mixed" data-side="Cortex">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69ca4fffc22f1697aaa1ff77_corasy.webp"><div><small>Cortex · T2</small><h3>Advanced Shipyard</h3></div><b class="Mixed">Mixed</b></div>
+<p>You need 300 less metal to start the upgrade, but more energy and build power to finish it in the same time.</p><details><summary>Technical changes <span>4</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Build time<small></small></th><td>24,000</td><td>27,000</td></tr>
+<tr><th scope="row">Energy cost<small></small></th><td>10,000</td><td>15,000</td></tr>
+<tr><th scope="row">Metal cost<small></small></th><td>2,800</td><td>2,600</td></tr>
+<tr><th scope="row">Sight range<small></small></th><td>301.60001</td><td>300</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/corasy">Official unit page ↗</a></details></article>
+<article id="legadvshipyard" data-tag="Mixed" data-side="Legion">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69c9bcc67e9604b60791ab55_legadvshipyard.webp"><div><small>Legion · T2</small><h3>Advanced Shipyard</h3></div><b class="Mixed">Mixed</b></div>
+<p>You need 300 less metal to start the upgrade, but more energy and build power to finish it in the same time.</p><details><summary>Technical changes <span>4</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Build time<small></small></th><td>23,550</td><td>27,000</td></tr>
+<tr><th scope="row">Energy cost<small></small></th><td>10,000</td><td>15,000</td></tr>
+<tr><th scope="row">Metal cost<small></small></th><td>2,800</td><td>2,600</td></tr>
+<tr><th scope="row">Sight range<small></small></th><td>301.60001</td><td>300</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/legadvshipyard">Official unit page ↗</a></details></article>
+<article id="armbats" data-tag="Mixed" data-side="Armada">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69ca4e1f65e1c8fdc3804d0d_armbats.webp"><div><small>Armada · T2</small><h3>Dreadnought</h3></div><b class="Mixed">Mixed</b></div>
+<p>Extra range lets the main guns reach shore defences from farther out. The ship is tougher but slower, takes longer to build and hits a smaller area.</p><details><summary>Technical changes <span>7</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Build time<small></small></th><td>50,000</td><td>70,000</td></tr>
+<tr><th scope="row">Health<small></small></th><td>9,800</td><td>10,000</td></tr>
+<tr><th scope="row">Acceleration<small></small></th><td>0.01583</td><td>0.015</td></tr>
+<tr><th scope="row">Braking<small></small></th><td>0.01583</td><td>0.015</td></tr>
+<tr><th scope="row">Speed<small></small></th><td>57.9</td><td>46</td></tr>
+<tr><th scope="row">Blast area (AoE)<small>Weapon</small></th><td>140</td><td>120</td></tr>
+<tr><th scope="row">Range<small>Weapon</small></th><td>880</td><td>1,000</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/armbats">Official unit page ↗</a></details></article>
+<article id="corbats" data-tag="Mixed" data-side="Cortex">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69ca50d4eb91e5c7ab6fa9e5_corbats.webp"><div><small>Cortex · T2</small><h3>Despot</h3></div><b class="Mixed">Mixed</b></div>
+<p>More reach helps against coastal guns, but the main battery reloads more slowly. Building and moving the ship also take longer.</p><details><summary>Technical changes <span>8</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Build time<small></small></th><td>51,000</td><td>75,000</td></tr>
+<tr><th scope="row">Acceleration<small></small></th><td>0.01427</td><td>0.014</td></tr>
+<tr><th scope="row">Braking<small></small></th><td>0.01427</td><td>0.014</td></tr>
+<tr><th scope="row">Speed<small></small></th><td>53.1</td><td>42</td></tr>
+<tr><th scope="row">Direct DPS (approx.)<small></small></th><td>653</td><td>623</td></tr>
+<tr><th scope="row">Range<small>Main guns</small></th><td>950</td><td>1,050</td></tr>
+<tr><th scope="row">Reload (s)<small>Main guns</small></th><td>4</td><td>4.4</td></tr>
+<tr><th scope="row">Projectile speed<small>Main guns</small></th><td>422</td><td>430</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/corbats">Official unit page ↗</a></details></article>
+<article id="armepoch" data-tag="Nerf" data-side="Armada">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69d2dc5af42cfbe25954d39a_armepoch.webp"><div><small>Armada · T2</small><h3>Epoch</h3></div><b class="Nerf">Nerf</b></div>
+<p>Higher energy demand and more construction work delay deployment. Lower top speed makes it harder to switch fronts.</p><details><summary>Technical changes <span>5</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Build time<small></small></th><td>290,000</td><td>430,000</td></tr>
+<tr><th scope="row">Energy cost<small></small></th><td>190,000</td><td>250,000</td></tr>
+<tr><th scope="row">Acceleration<small></small></th><td>0.01104</td><td>0.011</td></tr>
+<tr><th scope="row">Braking<small></small></th><td>0.01104</td><td>0.011</td></tr>
+<tr><th scope="row">Speed<small></small></th><td>53.85</td><td>45</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/armepoch">Official unit page ↗</a></details></article>
+<article id="corblackhy" data-tag="Nerf" data-side="Cortex">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69d2df05cf3cef8bf45e7d56_corblackhy.webp"><div><small>Cortex · T2</small><h3>Black Hydra</h3></div><b class="Nerf">Nerf</b></div>
+<p>Higher energy demand and more construction work delay deployment. Lower top speed makes it harder to switch fronts.</p><details><summary>Technical changes <span>5</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Build time<small></small></th><td>310,000</td><td>450,000</td></tr>
+<tr><th scope="row">Energy cost<small></small></th><td>190,000</td><td>250,000</td></tr>
+<tr><th scope="row">Acceleration<small></small></th><td>0.00809</td><td>0.01</td></tr>
+<tr><th scope="row">Braking<small></small></th><td>0.00809</td><td>0.01</td></tr>
+<tr><th scope="row">Speed<small></small></th><td>49.5</td><td>41</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/corblackhy">Official unit page ↗</a></details></article>
+<article id="armcrus" data-tag="Mixed" data-side="Armada">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69ca4eec65f453dc433dc458_armcrus.webp"><div><small>Armada · T2</small><h3>Paladin</h3></div><b class="Mixed">Mixed</b></div>
+<p>The faster cruiser gets a shorter-range Gauss gun with more splash, stronger push and better tracking. Its shells do less damage to submarines.</p><details><summary>Technical changes <span>15</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Acceleration<small></small></th><td>0.02952</td><td>0.029</td></tr>
+<tr><th scope="row">Braking<small></small></th><td>0.02952</td><td>0.029</td></tr>
+<tr><th scope="row">Speed<small></small></th><td>60</td><td>64</td></tr>
+<tr><th scope="row">Direct DPS (approx.)<small></small></th><td>482</td><td>491</td></tr>
+<tr><th scope="row">Moving target error<small>Gauss gun</small></th><td>0.1</td><td>Removed</td></tr>
+<tr><th scope="row">Blast area (AoE)<small>Gauss gun</small></th><td>16</td><td>64</td></tr>
+<tr><th scope="row">Crater size<small>Gauss gun</small></th><td>0</td><td>64</td></tr>
+<tr><th scope="row">Impulse factor<small>Gauss gun</small></th><td>0.123</td><td>1.1</td></tr>
+<tr><th scope="row">Aim prediction<small>Gauss gun</small></th><td>Default</td><td>0.6</td></tr>
+<tr><th scope="row">Range<small>Gauss gun</small></th><td>500</td><td>480</td></tr>
+<tr><th scope="row">Reload (s)<small>Gauss gun</small></th><td>1.666</td><td>1.6</td></tr>
+<tr><th scope="row">Projectile speed<small>Gauss gun</small></th><td>550</td><td>600</td></tr>
+<tr><th scope="row">Base damage<small>Gauss gun</small></th><td>220</td><td>225</td></tr>
+<tr><th scope="row">Damage to subs<small>Gauss gun</small></th><td>220</td><td>100</td></tr>
+<tr><th scope="row">Cylindrical targeting<small>Gauss gun</small></th><td>Default</td><td>1</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/armcrus">Official unit page ↗</a></details></article>
+<article id="corcrus" data-tag="Buff" data-side="Cortex">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69ca4450bcfc1549217bfeed_corcrus.webp"><div><small>Cortex · T2</small><h3>Buccaneer</h3></div><b class="Buff">Buff</b></div>
+<p>More top speed helps the cruiser chase or disengage while larger ships slow down.</p><details><summary>Technical changes <span>4</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Acceleration<small></small></th><td>0.02649</td><td>0.026</td></tr>
+<tr><th scope="row">Braking<small></small></th><td>0.02649</td><td>0.026</td></tr>
+<tr><th scope="row">Speed<small></small></th><td>54</td><td>58</td></tr>
+<tr><th scope="row">Turn rate<small></small></th><td>265.5</td><td>265</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/corcrus">Official unit page ↗</a></details></article>
+<article id="armmship" data-tag="Mixed" data-side="Armada">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69d2dd2f5d5b0dc34f4c490e_armmship.webp"><div><small>Armada · T2</small><h3>Longbow</h3></div><b class="Mixed">Mixed</b></div>
+<p>Tougher with better vision, but much slower and more expensive to produce. The smaller split rockets lose coverage and edge damage.</p><details><summary>Technical changes <span>11</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Build time<small></small></th><td>24,000</td><td>40,000</td></tr>
+<tr><th scope="row">Energy cost<small></small></th><td>10,000</td><td>30,000</td></tr>
+<tr><th scope="row">Health<small></small></th><td>3,350</td><td>4,500</td></tr>
+<tr><th scope="row">Acceleration<small></small></th><td>0.0287</td><td>0.028</td></tr>
+<tr><th scope="row">Braking<small></small></th><td>0.0387</td><td>0.038</td></tr>
+<tr><th scope="row">Sight range<small></small></th><td>318.5</td><td>500</td></tr>
+<tr><th scope="row">Speed<small></small></th><td>63</td><td>46</td></tr>
+<tr><th scope="row">Edge effectiveness<small>Main rocket</small></th><td>0.65</td><td>0.5</td></tr>
+<tr><th scope="row">Blast area (AoE)<small>Split rocket</small></th><td>75</td><td>68</td></tr>
+<tr><th scope="row">Crater size<small>Split rocket</small></th><td>75</td><td>68</td></tr>
+<tr><th scope="row">Edge effectiveness<small>Split rocket</small></th><td>0.65</td><td>0.5</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/armmship">Official unit page ↗</a></details></article>
+<article id="cormship" data-tag="Mixed" data-side="Cortex">
+<div class="unit"><img loading="lazy" alt="" src="https://cdn.prod.website-files.com/5c69241780da2a1dfc6caa4e/69d2e04ea56114f68d187a47_cormship.webp"><div><small>Cortex · T2</small><h3>Messenger</h3></div><b class="Mixed">Mixed</b></div>
+<p>More health, better vision and stronger splash at the edge of each split rocket help in a stand-up fight. Retreating and replacing losses are harder.</p><details><summary>Technical changes <span>8</span></summary>
+<table><thead><tr><th>Stat</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th scope="row">Build time<small></small></th><td>24,000</td><td>40,000</td></tr>
+<tr><th scope="row">Energy cost<small></small></th><td>10,000</td><td>30,000</td></tr>
+<tr><th scope="row">Health<small></small></th><td>3,350</td><td>5,000</td></tr>
+<tr><th scope="row">Acceleration<small></small></th><td>0.02799</td><td>0.028</td></tr>
+<tr><th scope="row">Braking<small></small></th><td>0.03799</td><td>0.038</td></tr>
+<tr><th scope="row">Sight range<small></small></th><td>318.5</td><td>500</td></tr>
+<tr><th scope="row">Speed<small></small></th><td>61.44</td><td>44</td></tr>
+<tr><th scope="row">Edge effectiveness<small>Split rocket</small></th><td>0.15</td><td>0.5</td></tr>
+</tbody></table>
+<a href="https://www.beyondallreason.info/unit/cormship">Official unit page ↗</a></details></article></div>
+<p hidden id="empty">No matches. Try another unit or clear the filters.</p>
+<footer>
+<a href="https://www.beyondallreason.info/microblogs/215">Official announcement ↗</a>
+<a href="https://www.beyondallreason.info/development/changelog">Balance changelog ↗</a>
+<a href="https://github.com/beyond-all-reason/Beyond-All-Reason/pull/10121/files">Game files ↗</a>
+<p>Impact labels are Unit Lab’s interpretation. Tables use game values. “Default” and “Removed” indicate an absent override. Direct DPS is rounded and assumes all applicable weapons can hit. Optional tractor beam testing is excluded.</p></footer>
+</main>
+<script>
+const get=id=>document.getElementById(id),cards=[...document.querySelectorAll('article')],button=get('expand');
+const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+function label(){button.textContent=cards.every(c=>c.hidden||c.querySelector('details').open)?'Hide all stats':'Show all stats'}
+function filter(){
+ const terms=get('query').value.trim().split(/\s+/).map(norm);
+ let n=0;
+ for(const c of cards){
+ const hay=norm(c.id+' '+c.textContent);
+ c.hidden=['tag','side'].some(k=>get(k).value&&get(k).value!==c.dataset[k])||!terms.every(t=>hay.includes(t));
+ if(!c.hidden)n++;
+ }
+ get('count').textContent=n+' of '+cards.length+' units';get('empty').hidden=n!==0;button.disabled=!n;label()
+}
+for(const id of ['query','side','tag'])get(id).addEventListener('input',filter);
+button.onclick=()=>{const open=button.textContent==='Show all stats';for(const c of cards)if(!c.hidden)c.querySelector('details').open=open;label()};
+for(const d of document.querySelectorAll('details'))d.ontoggle=label;
+filter();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "204a75104ae04609a2d8f2ddd2fed552"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
